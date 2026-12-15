@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Element Checker | Student Showcase</title>
+    <!-- bootstrap for the grid and spacing. style.css loaded last to override default colors -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- pyscript for running the python file in the browser -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- relative links since all 4 html files are in the same folder -->
+    <header class="topbar">
+        <div class="container nav-layout">
+            <a class="brand" href="index.html">Student Showcase <span>2026</span></a>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="element.html" class="active" aria-current="page">Element Checker</a>
+                <a href="members.html">School Club Members</a>
+                <a href="creator.html">Meet the Creator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <!-- page-heading class shared by all 4 pages. border and spacing in style.css -->
+        <header class="page-heading">
+            <p class="eyebrow">ICT 10 / Skills Test</p>
+            <h1>Element Checker</h1>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <section class="panel">
+                    <h2>Lost &amp; Found Registry</h2>
+                    <p class="muted">Search for a missing item by its object code.</p>
+                    <!-- same input id from the Skills Test. element_checker gets the value here -->
+                    <label for="element_name" class="form-label">Object code</label>
+                    <input type="text" id="element_name" class="form-control mb-3" placeholder="LF-001" autocomplete="off">
+                    <button type="button" py-click="element_checker" class="btn action-btn w-100">Retrieve record</button>
+                    <!-- object codes correspond to the keys in lost_items in element.py -->
+                    <p class="small-note mt-3 mb-0">Available codes: LF-001 to LF-006</p>
+                </section>
+            </div>
+            <div class="col-lg-7">
+                <section class="panel">
+                    <h2>Record Details</h2>
+                    <!-- result id used by innerHTML in element.py. each record replaces the last -->
+                    <div id="result" class="result-box" aria-live="polite">
+                        <div class="status">STATUS / STANDBY</div>
+                        Enter an object code to begin.
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            <span>Lucas Blas / 10-Emerald</span>
+
+        </footer>
+    </main>
+    <!-- python file loaded here after the input and output elements -->
+    <script type="py" src="./element.py"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Creator | Student Showcase</title>
+    <!-- bootstrap for the grid and spacing. style.css loaded last to override default colors -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- relative links since all 4 html files are in the same folder -->
+    <header class="topbar">
+        <div class="container nav-layout">
+            <a class="brand" href="index.html">Student Showcase <span>2026</span></a>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="element.html">Element Checker</a>
+                <a href="members.html">School Club Members</a>
+                <a href="creator.html" class="active" aria-current="page">Meet the Creator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <!-- page-heading class shared by all 4 pages. border and spacing in style.css -->
+        <header class="page-heading">
+            <p class="eyebrow">ICT 10 / Project</p>
+            <h1>Meet the Creator</h1>
+        </header>
+        <!-- 5 columns for the profile, remaining 7 for interests on large screens -->
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <section class="panel profile">
+                    <!-- initials centered inside a square using flex in style.css -->
+                    <div class="initials" aria-hidden="true">LB</div>
+                    <h2>Lucas Blas</h2>
+                    <div class="record-row"><span>Age</span><strong>15</strong></div>
+                    <div class="record-row"><span>Grade &amp; Section</span><strong>10-Emerald</strong></div>
+                    <div class="record-row"><span>Favorite color</span><strong><span class="color-dot"></span> Orange</strong></div>
+                </section>
+            </div>
+            <div class="col-lg-7">
+                <section class="panel">
+                    <h2>Interests &amp; Hobbies</h2>
+                    <ul class="interests">
+                        <li>Coding</li>
+                        <li>Boxing</li>
+                        <li>Editing</li>
+                    </ul>
+                    <div class="dream">
+                        <h2>Dream</h2>
+                        <p>To make an impact.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            <span>Lucas Blas / 10-Emerald</span>
+        </footer>
+    </main>
+</body>
+</html>

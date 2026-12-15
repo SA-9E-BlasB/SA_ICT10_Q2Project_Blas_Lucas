@@ -1,0 +1,335 @@
+/* variables here so the colors can be reused across all 4 pages with var() */
+:root {
+    --black: #0c0c0c;
+    --panel: #151515;
+    --line: #383838;
+    --text: #f3f3f3;
+    --muted: #b1b1b1;
+    --orange: #f49a49;
+}
+
+/* includes padding and border in the set width/height */
+* {
+    box-sizing: border-box;
+}
+
+/* 100vh = height of the browser window. page can still extend downwards */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: var(--orange);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #ffc18a;
+    text-decoration: underline;
+}
+
+/* header background and line separating it from the main content */
+.topbar {
+    background: #111;
+    border-bottom: 1px solid var(--line);
+}
+
+/* flex for brand and nav on the same row, wrap if they dont fit */
+.nav-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+/* flex-wrap lets the links move to the next line on smaller screens */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+/* same border width for inactive and active links. only the color changes */
+nav a.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+}
+
+/* limits the width even on larger screens, centered by bootstrap container */
+.main-layout {
+    max-width: 1000px;
+    padding-top: 48px;
+}
+
+/* border on the left of the heading. padding between the border and text */
+.page-heading {
+    border-left: 4px solid var(--orange);
+    padding-left: 18px;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 7px;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* shared class for inputs, outputs and profile sections */
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 25px;
+}
+
+h2 {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 0 0 18px;
+}
+
+.muted,
+.small-note {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* overrides the bootstrap form-control colors to match the dark background */
+.form-control {
+    background: var(--black);
+    color: var(--text);
+    border: 1px solid #555;
+    padding: 11px 12px;
+    border-radius: 4px;
+}
+
+/* placeholder color separate from the actual input text */
+.form-control::placeholder {
+    color: #999;
+}
+
+/* focus applies while the input is selected. overrides bootstraps blue outline */
+.form-control:focus {
+    background: var(--black);
+    color: var(--text);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px #f49a4933;
+}
+
+/* own button colors instead of the default bootstrap button */
+.action-btn {
+    background: var(--orange);
+    color: #17100a;
+    padding: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.action-btn:hover,
+.action-btn:focus {
+    background: #ffc18a;
+    color: #17100a;
+}
+
+/* visible outline when moving through the links and buttons with tab */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+}
+
+/* min-height instead of height so longer results can expand the box */
+.result-box {
+    min-height: 95px;
+    padding: 16px;
+    background: var(--black);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* same small heading style for the Skills Test status and Drill 2 roster */
+.status,
+.list-heading {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* same record-row class used in the Skills Test. flex for the label and value */
+.record-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.record-row > span {
+    color: var(--muted);
+}
+
+/* min-width 0 lets long values shrink and wrap inside the flex row */
+.record-row strong {
+    text-align: right;
+    min-width: 0;
+}
+
+/* total-box from Drill 2. space-between puts the number opposite the label */
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--line);
+    background: var(--black);
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.total-box span,
+.total-box p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.total-box p {
+    margin: 4px 0 0;
+}
+
+/* the count inserted by len(all_members) in members.py */
+.total-box strong {
+    color: var(--orange);
+    font-size: 32px;
+}
+
+.list-heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* member-list from Drill 2. list items have their own borders instead of bullets */
+.member-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.member-list li {
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+/* equal width and height for the square, flex to center the initials */
+.initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+    color: var(--orange);
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+/* inline-block so the circle can have a size and stay beside the text */
+.color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.interests {
+    padding-left: 20px;
+    line-height: 2.2;
+}
+
+/* ::marker changes the bullet color without changing the list text */
+.interests li::marker {
+    color: var(--orange);
+}
+
+/* top border and spacing between interests and dream */
+.dream {
+    border-top: 1px solid var(--line);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.dream p {
+    margin: 0;
+    font-size: 18px;
+    color: var(--orange);
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 26px 0;
+}
+
+/* applies below 600px. smaller headings and padding to fit narrow screens */
+@media (max-width: 600px) {
+    .main-layout {
+        padding-top: 30px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    nav {
+        gap: 5px 14px;
+    }
+}
